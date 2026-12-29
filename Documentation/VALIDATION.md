@@ -1,6 +1,6 @@
-# Local validation record
+# Model and archive validation
 
-Validation was performed on Windows on 29 December 2026. No network upload or remote repository change was performed. The original model directory and manuscript documents were not edited.
+The checks below were performed on Windows for the 2,000-member ensemble archived at `v1.0.0`.
 
 ## Completed checks
 
@@ -22,18 +22,16 @@ Validation was performed on Windows on 29 December 2026. No network upload or re
 
 The original core retains analyzer notices about global variables, `eval`, and unused outputs; these were not treated as scientific changes to make during packaging. No syntax failure or runtime failure occurred in the completed smoke/plot runs. MATLAB issued an advisory that vector export may be slow; PDF and SVG export nevertheless completed successfully.
 
-The first sandboxed MATLAB startup failed with a local MathWorks service communication error. The subsequent authorized host MATLAB runs completed the checks above. This was an execution-environment limitation, not a missing package file.
-
 ## Numerical summary
 
 Integrated member carbon has mean 7878.407731 GtC, median 7880.828387 GtC, and twice sample SD 990.339580 GtC. Integration of the legacy representative carbon curve is 7880.894664 GtC. The current plot therefore displays 7881 ± 990 (2SD). These values independently agree between MATLAB and Python.
 
-The Python audit used Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, and pandas 2.3.3. Exact machine-readable results are in `python_validation.json` and `saved_ensemble_audit.json`. MATLAB version, product analysis, and seed/portability status are in `matlab_environment.json`. Local runtime outputs are under `Output/`, excluded from future Git tracking by default.
+The Python audit used Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, and pandas 2.3.3. The archived numerical summary is in `saved_ensemble_audit.json`. Running the Python verifier generates `Documentation/python_validation.json`. MATLAB version, toolbox, and seed-reproducibility details are in `matlab_environment.json`. Git ignores generated files under `Output/`.
 
 ## Scope and remaining decisions
 
 No new full 2000-member ensemble was run: the supplied historical ensemble was audited and plotted, and the new driver was checked with two repeated 2-member simulations. Dependency and parameter checks do not establish that the historical calibration or every scientific equation is correct. The code behavior notes in `PARAMETERS_AND_METHODS.md` remain preserved for author review.
 
-On 29 December 2026 the author adopted the archived 2000-member results. The supplement and its figure use 7881 ± 990 GtC, with the median of integrated member totals as the center. This supersedes the earlier 1000-run caption. The figure and results are provided as release v1.0.0.
+The figure and results are archived at tag `v1.0.0`. The reported center is the median of the 2,000 integrated member totals.
 
 `MANIFEST.sha256` excludes itself, generated `Output/` contents, and the rerunnable `python_validation.json`. The manifest can be checked independently with `tools/verify_package.py`; it is an integrity record, not a publication identifier.

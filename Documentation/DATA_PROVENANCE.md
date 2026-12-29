@@ -1,6 +1,6 @@
 # Input and result provenance
 
-Inputs were extracted from the local `C-P-U-model/C-P-U/Data` working tree. No external data were downloaded. `source_files.json` records unchanged copied files and their original SHA-256 values. `MANIFEST.sha256` records the packaged release files.
+The plotting CSV files were extracted from the study workbooks and inverse-model output identified below. `source_files.json` records source names and SHA-256 checksums. `MANIFEST.sha256` records repository file checksums.
 
 | Packaged input | Local source | Extraction matching the source plot |
 | --- | --- | --- |
@@ -15,6 +15,6 @@ Carbon ages are in kyr relative to CIE onset and carbon isotope values are in �
 Both MAT files are unchanged binary copies. `senanal_results.mat` contains `run`, a 1×2000 structure array. `CPU_dU_results.mat` contains `data_sens` and `data_median`; major `data_sens` fields are 1668×2000. The original field `A_total` is the constant nominal 9000 GtC before scaling, not the actual integrated input. The plot recomputes integrated totals from `A_forc`.
 
 
-The local source commit was `50942c0` when packaging began; the copied MAT results and some plotting helpers were untracked local additions. That commit identifier alone cannot retrieve the complete supplied working-tree snapshot.
+Source commit `50942c0` identifies the original code baseline. The public `v1.0.0` tag identifies the archive that includes the MAT results and plotting helpers.
 
 Scientific references are listed in `REFERENCES.md`. The local source names document the origin of the extracted values.

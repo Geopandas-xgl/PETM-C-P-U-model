@@ -1,10 +1,8 @@
-# Figure S8 version history
+# Archived PETM ensemble
 
-The author adopted the archived 2000-member ensemble on 29 December 2026.
+Tag `v1.0.0` archives the 2,000 retained simulations used for Supplementary Figure S8. Historical attempted counts, failure logs, and random streams were not recorded in the result files.
 
-The superseded caption stated 1000 Monte Carlo runs and 7890 ± 997 GtC (2 SD). The supplied manuscript reference SVG repeats 7890 ± 997. Current `CPU_sensitivity.m` in the source working tree requests 2000 runs, and both archived result files actually contain 2000 retained members. Historical attempted counts, failure logs, and random streams are not recorded in those files.
-
-Independent integration of the supplied common-grid carbon forcing gives:
+Integrated carbon input on the archived common time grid:
 
 | Statistic | GtC |
 | --- | ---: |
@@ -17,6 +15,6 @@ Independent integration of the supplied common-grid carbon forcing gives:
 
 The final plotting formula rounds the median of the integrated member totals and twice the sample SD. Its annotation is 7881 ± 990 GtC. The archived figure uses the 2000-member configuration.
 
-The updated SI contains the final figure, a 2000-member caption, and the three sampling ranges in section S4. The pointwise median anoxic fraction peaks at 1.6231% at 132.1 kyr after CIE onset, described as approximately 130 kyr in the revised main text. This configuration is frozen in version v1.0.0.
+Time is expressed in kyr relative to the onset of the carbon isotope excursion (CIE). The pointwise median anoxic seafloor fraction peaks at 1.6231% at 132.1 kyr after CIE onset.
 
-The black curves in the current plotting helper are pointwise medians. The legacy saved representative curves are a different statistic. The final caption must describe the plotting method that is actually adopted. Reference inverse-model bands remain separate from C–P–U Monte Carlo bands.
+Black curves show pointwise medians. Brown bands show nine nested pointwise percentile intervals from the full range to the 45th–55th percentile interval. Blue curves and bands are comparison results from the uranium isotope inverse model. The saved `data_median` representative curves use a separate legacy statistic documented in the [model methods](PARAMETERS_AND_METHODS.md).

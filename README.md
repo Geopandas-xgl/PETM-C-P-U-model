@@ -1,36 +1,16 @@
-# PETM C–P–U model and Figure S8
+# PETM C–P–U Model
 
-This repository is the reproducibility archive for the carbon–phosphorus–uranium (C–P–U) simulations and comparison data used to investigate nutrient-driven seafloor anoxia during the PETM. It contains the current saved 2000-member ensemble, model equations, parameter documentation, selected observational data, and plotting code.
+This MATLAB box model simulates coupled carbon, phosphorus, and uranium cycling during the Paleocene–Eocene Thermal Maximum (PETM). It adapts the framework introduced for Oceanic Anoxic Event 2 by Clarkson et al. (2018) and subsequently applied to the PETM by Clarkson et al. (2021). See the [model methods](Documentation/PARAMETERS_AND_METHODS.md) for the PETM configuration and implementation details. [Clarkson et al. (2018)](https://doi.org/10.1073/pnas.1715278115) · [Clarkson et al. (2021)](https://doi.org/10.1038/s41467-020-20486-5)
 
-**Final Fig. S8:** The saved 2000-member ensemble was adopted on 29 December 2026. The figure reports a median integrated input of 7881 GtC and twice the sample standard deviation of 990 GtC. See [version history](Documentation/VERSION_RECONCILIATION.md).
+## View the archived results
 
-## Contents
+[Version v1.0.0](https://github.com/Geopandas-xgl/PETM-C-P-U-model/tree/v1.0.0) contains the 2,000 simulations used for Supplementary Figure S8. View or download the figure as a [PNG](Figure/Fig_S8_final_2000.png), [PDF](Figure/Fig_S8_final_2000.pdf), or [SVG](Figure/Fig_S8_final_2000.svg). The saved ensemble gives a median cumulative carbon input of 7,881 GtC, with twice the sample standard deviation equal to 990 GtC. See the [archived ensemble summary](Documentation/VERSION_RECONCILIATION.md) for the time axis, uncertainty bands, and numerical results.
 
-| Path | Contents |
-| --- | --- |
-| `Code/` | Model, pulse input, sampling, plotting, and all custom plotting helpers |
-| `Data/input/` | Only the carbon records and inverse-model reference columns used by the plot |
-| `Data/results/CPU_dU_results.mat` | Saved common-grid ensemble and legacy representative curves |
-| `Data/results/senanal_results.mat` | Saved 2000 individual-run outputs on their original time grids |
-| `Parameters/model_parameters.csv` | All active initialization assignments, units, derived settings, and equation constants |
-| `Parameters/SI_Table_S7.csv` | Detailed parameter inventory retained in the archive |
-| `Figure/` | Final Fig. S8 PDF, SVG, and PNG |
-| `Parameters/sampling_scheme.csv` | Sampling bounds, parent-normal means and standard deviations |
-| `Parameters/saved_ensemble_samples.csv` | Member-indexed oxygen, carbon isotope composition, reconstructed carbon scaling, integrated carbon |
-| `Documentation/` | Data provenance, parameter interpretation, source changes, and verification results |
-| `Output/` | Generated figures and new simulations; ignored by a future Git repository |
-| `tools/` | Optional independent Python integrity and numerical audit |
+![Six-panel comparison of archived C–P–U simulations with carbon isotope records and uranium isotope inverse-model results](Figure/Fig_S8_final_2000.png)
 
-## MATLAB requirements
+### Reproduce the figure
 
-Use MATLAB R2025a or newer for the supplied PDF, SVG, and PNG exporter. MATLAB R2025b is installed on the preparation computer. Running new simulations also requires Statistics and Machine Learning Toolbox (`normcdf`, `norminv`). The plotting path requires `prctile`; `check_dependencies` verifies function availability. The provided simulation driver is serial, so Parallel Computing Toolbox is not required.
-
-No Excel installation, external MATLAB File Exchange helper, internet connection, other project directory, or color XML file is needed. CSV inputs replace only the workbook columns actually read by the source plot. Font appearance can vary across computers.
-
-## Get the archived results
-
-The two result files total approximately 549 MB and are stored with Git LFS.
-With Git LFS installed, get the exact figure version with:
+Install Git LFS and use MATLAB R2025a or later for PDF, SVG, and PNG export. The two MAT files in `Data/results/` total about 549 MB. A standard GitHub source ZIP may contain Git LFS pointers in place of the MAT files.
 
 ```bash
 git lfs install
@@ -39,57 +19,46 @@ cd PETM-C-P-U-model
 git lfs pull
 ```
 
-The LFS pull retrieves the actual MAT files. Ordinary GitHub source ZIPs may contain LFS pointers. Verify the result files using `MANIFEST.sha256` or the Python audit below.
-
-## Plot the saved ensemble
-
-Open MATLAB and change to this directory, then run:
+Open MATLAB in the repository directory and run:
 
 ```matlab
 check_dependencies('plot');
 reproduce_fig_s8;
 ```
 
-This reads the archived results without rerunning the ODE model. It writes `Output/Fig_S8_final_2000.pdf`, `.svg`, and `.png`. The data and original reference artwork are not overwritten. The entry point locates inputs relative to its own directory. To call from another working directory, add this root directory to the MATLAB path.
+The script reads the saved ensemble and writes PDF, SVG, and PNG files to `Output/`. It uses the archived comparison data as supplied.
 
-Brown bands are nine nested pointwise percentile intervals: 0–100, 1–99, 2.5–97.5, 5–95, 10–90, 16–84, 25–75, 35–65, and 45–55. Black curves are pointwise ensemble medians. These are marginal intervals, not complete individual trajectories. Blue curves and bands are inverse-model reference results, not a newly run inverse model.
+## Run the model
 
-The panel-a carbon-total annotation reports the median integrated carbon across members ± twice the sample standard deviation. Black curves show pointwise medians. The legacy representative curves remain in the saved MAT file. See [parameter and method notes](Documentation/PARAMETERS_AND_METHODS.md).
+New simulations require MATLAB and the Statistics and Machine Learning Toolbox for `normcdf` and `norminv`. The driver runs in serial. Plotting and simulation requirements were checked in MATLAB R2025b Update 2.
 
-## Run a new ensemble
-
-First run a small smoke simulation:
+From the repository directory in MATLAB, run a two-member example:
 
 ```matlab
 check_dependencies('ensemble');
 folder = run_ensemble(2, 42);
-reproduce_fig_s8(fullfile(folder, 'CPU_dU_results.mat'), folder);
 ```
 
-For a new 2000-member ensemble:
+To generate a new 2,000-member ensemble, run:
 
 ```matlab
 folder = run_ensemble(2000, 20261229);
 ```
 
-This uses the same equations, input ranges, and truncated-normal sampler. Each new run has an explicit `twister` seed, MATLAB version, attempted/retained counts, failures, parameter structures, and sampled parameter CSV. Results go into a new `Output/ensemble_n..._seed...` directory; the driver refuses to overwrite an existing directory. Choose a new output directory to repeat the same seed. Serial execution may take substantial time for 2000 members.
+Each run writes results and sampled parameters to a new directory under `Output/`. The driver records the seed, attempted and retained counts, and any failures. The historical random seed is not recorded. New seeded runs generate a new ensemble, while the figures above use the saved `v1.0.0` ensemble.
 
-**The historical random seed and parallel random streams were not saved.** A new seeded run is a new realization, not a bit-for-bit reconstruction of the saved 2000-member ensemble. The raw and common-grid historical results are therefore supplied unchanged. The C–P–U model is the scope of this package; rerunning the independent uranium inverse model is outside it.
+## Parameters, data, and verification
 
-## Verify the package
+| Resource | Contents |
+| --- | --- |
+| [Model parameters](Parameters/model_parameters.csv) and [parameter inventory](Parameters/parameter_inventory.csv) | Parameter values, units, and implementation details |
+| [Sampling scheme](Parameters/sampling_scheme.csv) and [archived samples](Parameters/saved_ensemble_samples.csv) | Sampling bounds and member-level inputs and integrated carbon totals |
+| [Input data](Data/input/) and [data provenance](Documentation/DATA_PROVENANCE.md) | Carbon isotope records and inverse-model comparison data used by the figure scripts |
+| [Archived results](Data/results/) | Common-grid ensemble and raw outputs for 2,000 retained members |
+| [Validation](Documentation/VALIDATION.md) and [file checksums](MANIFEST.sha256) | MATLAB checks, an independent Python audit, and archive integrity information |
 
-```matlab
-validate_package;
-```
+Run `validate_package` in MATLAB to verify the archived data and model dependencies. For an independent audit, install the packages in [requirements-audit.txt](tools/requirements-audit.txt) and run `python tools/verify_package.py` with Python 3.11 or later.
 
-For a MATLAB-independent file and numerical audit, Python with NumPy, SciPy, and pandas can run:
+## Cite the model and archived results
 
-```text
-python tools/verify_package.py
-```
-
-Python is optional and is not used by MATLAB plotting or simulations. Consult [the validation report](Documentation/VALIDATION.md) for checks actually completed, rather than treating file presence as proof of successful execution.
-
-## Cite the archive
-
-Use [v1.0.0](https://github.com/Geopandas-xgl/PETM-C-P-U-model/tree/v1.0.0) for Figure S8 and see [scientific source references](Documentation/REFERENCES.md). The archive has no separately assigned DOI. No new license is asserted for externally sourced materials.
+Cite the model framework and PETM application above when discussing the model lineage. For the archived simulations and figure, cite [PETM C–P–U Model v1.0.0](https://github.com/Geopandas-xgl/PETM-C-P-U-model/tree/v1.0.0). Additional scientific sources are listed in [References](Documentation/REFERENCES.md).
