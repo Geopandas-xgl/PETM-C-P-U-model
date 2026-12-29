@@ -1,4 +1,4 @@
-function add_s8_stage_strip(ax,frame)
+function stage = add_s8_stage_strip(ax,frame)
 % Share the time axis with panel f and place the ticks below the stage strip.
 p = ax.Position;
 h = 0.055;
@@ -22,7 +22,7 @@ rowY = 0.45;
 line(stage,[onset upper],[rowY rowY],'Color',frame.ink,'LineWidth',frame.width);
 % Only the top intersection marks the 3.9 kyr boundary. The bend expands
 % the Onset label cell. The two ratios below describe the reference layout.
-labelSplit = onset + (upper-onset)*(3791.44-2831.83)/(4878.57-2831.83);
+labelSplit = onset + (upper-onset)*0.493;
 bendY = 1 - (17438.82-17338.81)/(18262.22-17338.81);
 line(stage,[body labelSplit labelSplit],[1 bendY rowY], ...
     'Color',frame.ink,'LineWidth',frame.width);
@@ -33,7 +33,9 @@ text(stage,mean([labelSplit upper]),labelY,'Body','FontSize',8, ...
     'HorizontalAlignment','center','VerticalAlignment','middle');
 text(stage,mean([onset upper]),0.21,'Main CIE','FontSize',8,'HorizontalAlignment','center');
 text(stage,mean([x(1) onset]),0.5,'Pre-CIE','FontSize',8,'HorizontalAlignment','center');
-text(stage,mean([upper x(2)]),0.5,'Beyond the Tingri record', ...
+% Recovery is shown schematically beyond the upper limit of the Tingri
+% section. The model does not estimate the timing of this boundary.
+text(stage,mean([upper x(2)]),0.5,'Recovery', ...
     'FontSize',8,'HorizontalAlignment','center');
 xlabel(stage,'Age relative to CIE onset (kyr)');
 linkaxes([ax stage],'x');

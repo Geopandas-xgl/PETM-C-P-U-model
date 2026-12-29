@@ -20,6 +20,7 @@
   "packageFiles": [
     "Code\\add_s8_model_key.m",
     "Code\\add_s8_stage_strip.m",
+    "Code\\apply_s8_type.m",
     "Code\\BorderLine1.m",
     "Code\\CPU_axes.m",
     "Code\\CPU_equations.m",

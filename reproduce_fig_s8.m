@@ -12,4 +12,10 @@ if nargin < 2 || isempty(outputDir), outputDir = fullfile(root, 'Output'); end
 check_dependencies('plot');
 if ~isfolder(outputDir), mkdir(outputDir); end
 fig = CPU_plot(root, resultsFile, fullfile(outputDir, 'Fig_S8_final_2000'));
+% Export at the reference size before displaying the figure interactively.
+if usejava('desktop') && strcmp(get(groot,'DefaultFigureVisible'),'on')
+    fig.Visible = 'on';
+elseif nargout == 0
+    close(fig);
+end
 end

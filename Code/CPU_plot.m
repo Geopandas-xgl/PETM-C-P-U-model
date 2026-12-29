@@ -27,10 +27,9 @@ trange = 1:end_idx;
 PETM_onset = [-4, 5];
 POE_range = [-37.5,-35.5];
 
-fig = figure("Position",[0,0,530,720], "Color", "white");
+fig = figure("Units","pixels","Position",[10,10,1020,1460],"Color","white","Visible","off");
 ha = CPU_axes(fig);
-% This 97.5 mm layout in R2025b exports one source point as 0.7604895 pt,
-% including the figure scale below and exportgraphics' crop adjustment.
+% Convert the archived line settings to the approved physical weights.
 % Keep the line widths of the model and data series independent.
 ptPerSourcePt = 0.76048950677;
 frame.ink = [33 33 33]/255;
@@ -49,9 +48,11 @@ CPU_ticklabels('y',yticks,2,'F');
 yrange = get(gca, 'Ylim');
 onset = rectangle("Position",[PETM_onset(1),yrange(1),diff(PETM_onset),diff(yrange)],'FaceColor', "#FECDD8", 'EdgeColor', 'none');
 uistack(onset, 'bottom');
-text_norm(0.03,0.9,label(1,1),13);
-text_norm(0.60,0.80,["Cumulative carbon input",round(median(data_sens.A_total(end,:)),0) + " ± " + round(2*std(data_sens.A_total(end,:))) + " GtC (2 SD)"],10);
-ylabel(["Carbon input rate","   (GtC yr^{-1})"]);
+totals = data_sens.A_total(end,:);
+note = text(ha(1),0.758,0.793,["Cumulative carbon input", ...
+    round(median(totals),0) + " ± " + round(2*std(totals)) + " GtC (2 SD)"], ...
+    'Units','normalized','HorizontalAlignment','center','VerticalAlignment','middle');
+ylabel(["Carbon input","rate (GtC yr^{−1})"]);
 BorderLine1(gca,"right",frame);
 set(gca,"YAxisLocation","left","Xcolor","none","Xtick",[],"linewidth", 1,"FontSize",10,"FontName", "Times","TickLength",[0.015,0.03],"Layer","top");
 BorderLine1(gca,"upper",frame);
@@ -66,11 +67,10 @@ ylim([-80,10]);
 xticks(tick_min:tick_inter:tick_max);
 yticks(-80:20:0);
 yticklabels(yticks);
-ylabel({"Released carbon","\delta^{13}C (‰)"});
+ylabel({"Released carbon","δ^{13}C (‰)"});
 yrange = get(gca, 'Ylim');
 onset = rectangle("Position",[PETM_onset(1),yrange(1),diff(PETM_onset),diff(yrange)],'FaceColor', "#FECDD8", 'EdgeColor', 'none');
 uistack(onset, 'bottom');
-text_norm(0.93,0.93,label(2,1),13);
 BorderLine1(gca,"left",frame);
 set(gca,"YAxisLocation","right","Xcolor","none","Xtick",[],"linewidth", 1,"FontSize",10,"FontName", "Times","TickLength",[0.015,0.03],"Layer","top");
 
@@ -88,11 +88,10 @@ ylim([-6,4]);
 xticks(tick_min:tick_inter:tick_max);
 yticks(-6:2:4);
 CPU_ticklabels("y",yticks,2,"T");
-ylabel("\delta^{13}C (‰)");
+ylabel("δ^{13}C (‰)");
 yrange = get(gca, 'Ylim');
 onset = rectangle("Position",[PETM_onset(1),yrange(1),diff(PETM_onset),diff(yrange)],'FaceColor', "#FECDD8", 'EdgeColor', 'none');
 uistack(onset, 'bottom');
-text_norm(0.03,0.95,label(3,1),13);
 BorderLine1(gca,"right",frame);
 set(gca,"YAxisLocation","left","Xcolor","none","Xtick",[],"linewidth", 1,"FontSize",10,"FontName", "Times","TickLength",[0.015,0.03],"Layer","top");
 
@@ -106,11 +105,10 @@ ylim([0.9,1.5]);
 xticks(tick_min:tick_inter:tick_max);
 yticks(0.9:0.1:1.5);
 CPU_ticklabels("y",yticks,2,"T");
-ylabel("P/P_{0} (normalized)");
+ylabel(["P/P_{0}","(normalized)"]);
 yrange = get(gca, 'Ylim');
 onset = rectangle("Position",[PETM_onset(1),yrange(1),diff(PETM_onset),diff(yrange)],'FaceColor', "#FECDD8", 'EdgeColor', 'none');
 uistack(onset, 'bottom');
-text_norm(0.93,0.95,label(4,1),13);
 BorderLine1(gca,"left",frame);
 set(gca,"YAxisLocation","right","Xcolor","none","Xtick",[],"linewidth", 1,"FontSize",10,"FontName", "Times","TickLength",[0.015,0.03],"Layer","top");
 
@@ -133,12 +131,12 @@ xlim([xmin,xmax]);
 ylim([-0.2,4]);
 xticks(tick_min:tick_inter:tick_max);
 yticks(0:1:4);
-ylabel({"Anoxic seafloor", "(f_{anox}) (%)"});
+ylabel({"Anoxic seafloor", "{\it f}_{anox} (%)"});
 yrange = get(gca, 'Ylim');
 onset = rectangle("Position",[PETM_onset(1),yrange(1),diff(PETM_onset),diff(yrange)],'FaceColor', "#FECDD8", 'EdgeColor', 'none');
 uistack(onset, 'bottom');
 yticklabels(string(yticks));
-text_norm(0.03,0.95,label(5,1),13);
+
 BorderLine1(gca,"right",frame);
 set(gca,"YAxisLocation","left","Xcolor","none","Xtick",[],"linewidth", 1,"FontSize",10,"FontName", "Times","TickLength",[0.015,0.03],"Layer","top");
 
@@ -162,31 +160,20 @@ xticklabels(string(tick_min:tick_inter:tick_max));
 xlabel("Age relative to CIE onset (kyr)");
 yticks(-0.6:0.1:-0.1);
 CPU_ticklabels("y",yticks,2,"F");
-ylabel("\delta^{238}U_{sw} (‰)");
+ylabel("δ^{238}U_{sw} (‰)");
 yrange = get(gca, 'Ylim');
 onset = rectangle("Position",[PETM_onset(1),yrange(1),diff(PETM_onset),diff(yrange)],'FaceColor', "#FECDD8", 'EdgeColor', 'none');
 uistack(onset, 'bottom');
-text_norm(0.93,0.95,label(6,1),13);
 BorderLine1(gca,"left",frame);
 set(gca,"YAxisLocation","right","linewidth", 1,"FontSize",10,"FontName", "Times","TickLength",[0.015,0.03],"Layer","top");
 
 %% 
 % Shared stage strip and key for the 2000-member ensemble.
-add_s8_stage_strip(ha(6),frame);
-add_s8_model_key(ha(1),frame);
-set(ha,'YColor',frame.ink,'LineWidth',frame.width,'FontSize',10.5);
-% Set final physical size and uniformly scale text/strokes from source layout.
-scale = (97.5/25.4)/(530/get(groot,'ScreenPixelsPerInch'));
-fontObjects = findall(fig,'-property','FontSize');
-for k = 1:numel(fontObjects)
-    fontObjects(k).FontSize = fontObjects(k).FontSize*scale;
-    if isprop(fontObjects(k),'FontName'), fontObjects(k).FontName = 'Arial'; end
-end
-lineObjects = findall(fig,'-property','LineWidth');
-for k = 1:numel(lineObjects)
-    lineObjects(k).LineWidth = lineObjects(k).LineWidth*scale;
-end
-set(fig,'Units','centimeters','Position',[1,1,9.75,9.75*720/530]);
+stage = add_s8_stage_strip(ha(6),frame);
+key = add_s8_model_key(ha(1),frame);
+set(ha,'YColor',frame.ink,'LineWidth',frame.width);
+apply_s8_type(fig,ha,stage,key,note,label,ptPerSourcePt);
+set(fig,'Position',[10 10 1020 1460]);
 drawnow;
 % Quantile bands use all simulations; export editable vector artwork.
 CPU_exportFigure(fig, outputStem);

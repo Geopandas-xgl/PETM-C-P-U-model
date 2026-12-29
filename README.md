@@ -26,7 +26,7 @@ check_dependencies('plot');
 reproduce_fig_s8;
 ```
 
-The script reads the saved ensemble and writes PDF, SVG, and PNG files to `Output/`. It uses the archived comparison data as supplied. The strip below panel f follows the Tingri age model in Supplementary Table S1. The pink band spans −4 to +5 kyr around the onset of the carbon isotope excursion (CIE).
+The script reads the saved ensemble and writes PDF, SVG, and PNG files to `Output/`. It uses the archived comparison data as supplied. The strip below panel f uses the Tingri age model in Supplementary Table S1 for the onset and body of the carbon isotope excursion (CIE). The “Recovery” segment is schematic and extends beyond the Tingri record. The pink band spans −4 to +5 kyr around CIE onset.
 
 ## Run the model
 
