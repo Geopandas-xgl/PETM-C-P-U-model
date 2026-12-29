@@ -2,9 +2,9 @@
 
 This MATLAB box model simulates coupled carbon, phosphorus, and uranium cycling during the Paleocene–Eocene Thermal Maximum (PETM). It adapts the framework introduced for Oceanic Anoxic Event 2 by Clarkson et al. (2018) and subsequently applied to the PETM by Clarkson et al. (2021). See the [model methods](Documentation/PARAMETERS_AND_METHODS.md) for the PETM configuration and implementation details. [Clarkson et al. (2018)](https://doi.org/10.1073/pnas.1715278115) · [Clarkson et al. (2021)](https://doi.org/10.1038/s41467-020-20486-5)
 
-## View the archived results
+## View the results
 
-[Version v1.0.0](https://github.com/Geopandas-xgl/PETM-C-P-U-model/tree/v1.0.0) contains the 2,000 simulations used for Supplementary Figure S8. View or download the figure as a [PNG](Figure/Fig_S8_final_2000.png), [PDF](Figure/Fig_S8_final_2000.pdf), or [SVG](Figure/Fig_S8_final_2000.svg). The saved ensemble gives a median cumulative carbon input of 7,881 GtC, with twice the sample standard deviation equal to 990 GtC. See the [archived ensemble summary](Documentation/VERSION_RECONCILIATION.md) for the time axis, uncertainty bands, and numerical results.
+[Version v1.0.0](https://github.com/Geopandas-xgl/PETM-C-P-U-model/tree/v1.0.0) archives the 2,000 simulations used for Supplementary Figure S8 and the original plot. The `main` branch uses the same simulations for the revised figure shown below. Download the revised figure as a [PNG](Figure/Fig_S8_final_2000.png), [PDF](Figure/Fig_S8_final_2000.pdf), or [SVG](Figure/Fig_S8_final_2000.svg). The saved ensemble gives a median cumulative carbon input of 7,881 GtC, with twice the sample standard deviation equal to 990 GtC. See the [archived ensemble summary](Documentation/VERSION_RECONCILIATION.md) for the time axis, uncertainty bands, and numerical results.
 
 ![Six-panel comparison of archived C–P–U simulations with carbon isotope records and uranium isotope inverse-model results](Figure/Fig_S8_final_2000.png)
 
@@ -14,7 +14,7 @@ Install Git LFS and use MATLAB R2025a or later for PDF, SVG, and PNG export. The
 
 ```bash
 git lfs install
-git clone --branch v1.0.0 https://github.com/Geopandas-xgl/PETM-C-P-U-model.git
+git clone --branch main https://github.com/Geopandas-xgl/PETM-C-P-U-model.git
 cd PETM-C-P-U-model
 git lfs pull
 ```
@@ -26,7 +26,7 @@ check_dependencies('plot');
 reproduce_fig_s8;
 ```
 
-The script reads the saved ensemble and writes PDF, SVG, and PNG files to `Output/`. It uses the archived comparison data as supplied.
+The script reads the saved ensemble and writes PDF, SVG, and PNG files to `Output/`. It uses the archived comparison data as supplied. The strip below panel f follows the Tingri age model in Supplementary Table S1. The pink band spans −4 to +5 kyr around the onset of the carbon isotope excursion (CIE).
 
 ## Run the model
 
@@ -61,4 +61,4 @@ Run `validate_package` in MATLAB to verify the archived data and model dependenc
 
 ## Cite the model and archived results
 
-Cite the model framework and PETM application above when discussing the model lineage. For the archived simulations and figure, cite [PETM C–P–U Model v1.0.0](https://github.com/Geopandas-xgl/PETM-C-P-U-model/tree/v1.0.0). Additional scientific sources are listed in [References](Documentation/REFERENCES.md).
+Cite the model framework and PETM application above when discussing the model lineage. For the archived simulations, cite [PETM C–P–U Model v1.0.0](https://github.com/Geopandas-xgl/PETM-C-P-U-model/tree/v1.0.0). For the revised figure, also cite the commit used to generate it. Additional scientific sources are listed in [References](Documentation/REFERENCES.md).

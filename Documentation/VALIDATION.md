@@ -32,6 +32,8 @@ The Python audit used Python 3.13.9, NumPy 2.3.5, SciPy 1.16.3, and pandas 2.3.3
 
 No new full 2000-member ensemble was run: the supplied historical ensemble was audited and plotted, and the new driver was checked with two repeated 2-member simulations. Dependency and parameter checks do not establish that the historical calibration or every scientific equation is correct. The code behavior notes in `PARAMETERS_AND_METHODS.md` remain preserved for author review.
 
-The figure and results are archived at tag `v1.0.0`. The reported center is the median of the 2,000 integrated member totals.
+Tag `v1.0.0` preserves the original figure and the 2,000 integrated member totals. The revised plotting code on `main` uses the same data.
+
+The revised figure was checked in MATLAB R2025b Update 2 on Windows. The exported SVG matched the supplied SVG byte for byte. In both reference files, the frame, axes, ticks and stage boundaries measure 0.45 pt. The grey legend outline measures 0.40 pt. The reference PDF preserves the spacing of two vertical axis labels from the previous proof. MATLAB exports may differ slightly in text spacing and file metadata. The preview PNG was rendered from the reference PDF at 600 dpi.
 
 `MANIFEST.sha256` excludes itself, generated `Output/` contents, and the rerunnable `python_validation.json`. The manifest can be checked independently with `tools/verify_package.py`; it is an integrity record, not a publication identifier.

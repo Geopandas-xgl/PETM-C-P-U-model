@@ -24,11 +24,6 @@
       "sha256": "c93fdd7d497864ecbcb1aafb8b10fe50c2633d8ca4de1c5cf31a228475cb4abf"
     },
     {
-      "source": "BorderLine1.m",
-      "destination": "Code/BorderLine1.m",
-      "sha256": "9d334a68419fe9a54aff9eb25f520b5d596b058dfced1dff11cc1059bfdeb8bf"
-    },
-    {
       "source": "text_norm.m",
       "destination": "Code/text_norm.m",
       "sha256": "b81634bfca0cd409d73b82feabaf84f3243c823ca6ed69dd9ff376f79366c943"
@@ -74,6 +69,10 @@
     {
       "source": "CPU_exportFigure.m",
       "sha256": "16e9c88a2f89f007ba393ec003200b64df47f1a8c177c952fe85f4a7d846591e"
+    },
+    {
+      "source": "BorderLine1.m",
+      "sha256": "9d334a68419fe9a54aff9eb25f520b5d596b058dfced1dff11cc1059bfdeb8bf"
     }
   ]
 }

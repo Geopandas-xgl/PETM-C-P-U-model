@@ -29,6 +29,13 @@ POE_range = [-37.5,-35.5];
 
 fig = figure("Position",[0,0,530,720], "Color", "white");
 ha = CPU_axes(fig);
+% This 97.5 mm layout in R2025b exports one source point as 0.7604895 pt,
+% including the figure scale below and exportgraphics' crop adjustment.
+% Keep the line widths of the model and data series independent.
+ptPerSourcePt = 0.76048950677;
+frame.ink = [33 33 33]/255;
+frame.width = 0.45/ptPerSourcePt;
+frame.keyWidth = 0.40/ptPerSourcePt;
 
 axes(ha(1))
 CPU_plotEnsemble(gca,data_sens.time_kyr(trange,1), data_sens.A_meth(trange,:),"#915A59");
@@ -43,11 +50,11 @@ yrange = get(gca, 'Ylim');
 onset = rectangle("Position",[PETM_onset(1),yrange(1),diff(PETM_onset),diff(yrange)],'FaceColor', "#FECDD8", 'EdgeColor', 'none');
 uistack(onset, 'bottom');
 text_norm(0.03,0.9,label(1,1),13);
-text_norm(0.60,0.80,["     Total input ",round(median(data_sens.A_total(end,:)),0) + " ± " + round(2*std(data_sens.A_total(end,:))) + " GtC (2 SD)"],10);
+text_norm(0.60,0.80,["Cumulative carbon input",round(median(data_sens.A_total(end,:)),0) + " ± " + round(2*std(data_sens.A_total(end,:))) + " GtC (2 SD)"],10);
 ylabel(["Carbon input rate","   (GtC yr^{-1})"]);
-BorderLine1(gca,"upper");
-BorderLine1(gca,"right");
+BorderLine1(gca,"right",frame);
 set(gca,"YAxisLocation","left","Xcolor","none","Xtick",[],"linewidth", 1,"FontSize",10,"FontName", "Times","TickLength",[0.015,0.03],"Layer","top");
+BorderLine1(gca,"upper",frame);
 
 
 
@@ -64,7 +71,7 @@ yrange = get(gca, 'Ylim');
 onset = rectangle("Position",[PETM_onset(1),yrange(1),diff(PETM_onset),diff(yrange)],'FaceColor', "#FECDD8", 'EdgeColor', 'none');
 uistack(onset, 'bottom');
 text_norm(0.93,0.93,label(2,1),13);
-BorderLine1(gca,"left");
+BorderLine1(gca,"left",frame);
 set(gca,"YAxisLocation","right","Xcolor","none","Xtick",[],"linewidth", 1,"FontSize",10,"FontName", "Times","TickLength",[0.015,0.03],"Layer","top");
 
 
@@ -72,8 +79,8 @@ axes(ha(3))
 sel_cri = (data.age2 >= xmin) & (data.age2 <= xmax);
 dC_sel = data.dC2(sel_cri);
 Age_sel = data.age2(sel_cri);
-plt1 = plot(Age_sel(~isnan(dC_sel)), dC_sel(~isnan(dC_sel)),"Linestyle","-","LineWidth",1.2,"Color","#59A572"); hold on
-plt2 = plot(data.age1,data.dC1,"LineWidth",1.2,"Color","#F6BA92"); 
+plot(Age_sel(~isnan(dC_sel)), dC_sel(~isnan(dC_sel)),"Linestyle","-","LineWidth",1.2,"Color","#59A572"); hold on
+plot(data.age1,data.dC1,"LineWidth",1.2,"Color","#F6BA92");
 CPU_plotEnsemble(gca,data_sens.time_kyr(trange,1), data_sens.dA_sw(trange,:),"#915A59");
 box off
 xlim([xmin,xmax]);
@@ -86,7 +93,7 @@ yrange = get(gca, 'Ylim');
 onset = rectangle("Position",[PETM_onset(1),yrange(1),diff(PETM_onset),diff(yrange)],'FaceColor', "#FECDD8", 'EdgeColor', 'none');
 uistack(onset, 'bottom');
 text_norm(0.03,0.95,label(3,1),13);
-BorderLine1(gca,"right");
+BorderLine1(gca,"right",frame);
 set(gca,"YAxisLocation","left","Xcolor","none","Xtick",[],"linewidth", 1,"FontSize",10,"FontName", "Times","TickLength",[0.015,0.03],"Layer","top");
 
 
@@ -104,7 +111,7 @@ yrange = get(gca, 'Ylim');
 onset = rectangle("Position",[PETM_onset(1),yrange(1),diff(PETM_onset),diff(yrange)],'FaceColor', "#FECDD8", 'EdgeColor', 'none');
 uistack(onset, 'bottom');
 text_norm(0.93,0.95,label(4,1),13);
-BorderLine1(gca,"left");
+BorderLine1(gca,"left",frame);
 set(gca,"YAxisLocation","right","Xcolor","none","Xtick",[],"linewidth", 1,"FontSize",10,"FontName", "Times","TickLength",[0.015,0.03],"Layer","top");
 
 axes(ha(5))
@@ -132,7 +139,7 @@ onset = rectangle("Position",[PETM_onset(1),yrange(1),diff(PETM_onset),diff(yran
 uistack(onset, 'bottom');
 yticklabels(string(yticks));
 text_norm(0.03,0.95,label(5,1),13);
-BorderLine1(gca,"right");
+BorderLine1(gca,"right",frame);
 set(gca,"YAxisLocation","left","Xcolor","none","Xtick",[],"linewidth", 1,"FontSize",10,"FontName", "Times","TickLength",[0.015,0.03],"Layer","top");
 
 axes(ha(6))
@@ -160,17 +167,14 @@ yrange = get(gca, 'Ylim');
 onset = rectangle("Position",[PETM_onset(1),yrange(1),diff(PETM_onset),diff(yrange)],'FaceColor', "#FECDD8", 'EdgeColor', 'none');
 uistack(onset, 'bottom');
 text_norm(0.93,0.95,label(6,1),13);
-BorderLine1(gca,"left");
+BorderLine1(gca,"left",frame);
 set(gca,"YAxisLocation","right","linewidth", 1,"FontSize",10,"FontName", "Times","TickLength",[0.015,0.03],"Layer","top");
 
 %% 
-% Final author-adopted 2000-member version, 29 December 2026.
-legend(ha(3), [plt2,plt1], {'Tingri','ODP Site 690'}, ...
-    'Location','southeast','Box','off','FontSize',9.5);
-hCPU = findobj(ha(5),'Tag','CPUEnsembleMedian');
-hInverse = findobj(ha(5),'Type','Line','Color',[0,106,135]/255);
-legend(ha(5), [hCPU(1),hInverse(1)], {'C–P–U model','U inverse model'}, ...
-    'Location','northeast','Box','off','FontSize',9.5);
+% Shared stage strip and key for the 2000-member ensemble.
+add_s8_stage_strip(ha(6),frame);
+add_s8_model_key(ha(1),frame);
+set(ha,'YColor',frame.ink,'LineWidth',frame.width,'FontSize',10.5);
 % Set final physical size and uniformly scale text/strokes from source layout.
 scale = (97.5/25.4)/(530/get(groot,'ScreenPixelsPerInch'));
 fontObjects = findall(fig,'-property','FontSize');
