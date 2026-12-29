@@ -1,0 +1,38 @@
+{
+  "matlabVersion": "25.2.0.3055257 (R2025b) Update 2",
+  "seedRepeatIdentical": true,
+  "portableWorkingDirectory": true,
+  "noExternalProjectDependencies": true,
+  "products": [
+    {
+      "Name": "MATLAB",
+      "Version": "25.2",
+      "ProductNumber": 1,
+      "Certain": true
+    },
+    {
+      "Name": "Statistics and Machine Learning Toolbox",
+      "Version": "25.2",
+      "ProductNumber": 19,
+      "Certain": true
+    }
+  ],
+  "packageFiles": [
+    "Code\\BorderLine1.m",
+    "Code\\CPU_axes.m",
+    "Code\\CPU_equations.m",
+    "Code\\CPU_exportFigure.m",
+    "Code\\CPU_initial.m",
+    "Code\\CPU_plot.m",
+    "Code\\CPU_plotEnsemble.m",
+    "Code\\CPU_ticklabels.m",
+    "Code\\InitRel.m",
+    "Code\\rand_normal_2sd.m",
+    "Code\\text_norm.m",
+    "check_dependencies.m",
+    "reproduce_fig_s8.m",
+    "run_ensemble.m",
+    "validate_package.m"
+  ],
+  "dependencyAnalysisScope": "All root entry points and all Code/*.m files, with Code on MATLAB path"
+}

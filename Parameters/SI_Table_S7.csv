@@ -1,0 +1,99 @@
+section,identifier,definition,value,unit
+A. Monte Carlo inputs,,,,
+,k_A_forc,Common scaling of both active carbon-input pulses,"0.75–1.00; truncated normal: μ=0.875, σ=0.0625",dimensionless
+,dA_forc,Isotopic composition of both active carbon inputs,"−60 to −11; truncated normal: μ=−35.5, σ=12.25",‰
+,O,Atmospheric oxygen relative to the modern level,"0.95–1.05; truncated normal: μ=1.00, σ=0.025",PAL
+B. Fixed carbon-cycle settings,,,,
+,k_locb,Reference terrestrial organic-carbon burial,4.5 × 10^{12},mol C yr^{−1}
+,k_mocb,Reference marine organic-carbon burial,4.5 × 10^{12},mol C yr^{−1}
+,k_ocdeg,Reference organic-carbon degassing,8 × 10^{12},mol C yr^{−1}
+,k_silw,Reference silicate-weathering carbon flux,8 × 10^{12},mol C yr^{−1}
+,k_oxidw,Reference oxidative-weathering carbon flux,9 × 10^{12},mol C yr^{−1}
+,k_carbw,Reference carbonate-weathering carbon flux,16 × 10^{12},mol C yr^{−1}
+,F_in,Sum k_ocdeg + k_oxidw + k_carbw,33 × 10^{12} (derived),mol C yr^{−1}
+,F_org,Sum k_mocb + k_locb,9 × 10^{12} (derived),mol C yr^{−1}
+,dA_in,Isotope composition of background carbon input,−5,‰
+,DA_org,Organic-carbon isotope offset relative to the carbon reservoir,−26,‰
+,W,Weatherability multiplier,1,dimensionless
+,E,Erosion/weathering multiplier,1,dimensionless
+,D,Degassing multiplier,1,dimensionless
+C. Fixed phosphorus-cycle settings,,,,
+,k_phosw,Reference phosphorus weathering,7.2 × 10^{10},mol P yr^{−1}
+,k_fepb,Reference Fe-associated phosphorus burial,1.8 × 10^{10},mol P yr^{−1}
+,k_capb,Reference authigenic calcium-phosphate burial,3.6 × 10^{10},mol P yr^{−1}
+,CP_anox,Organic C/P ratio under anoxic conditions,1000,mol C mol P^{−1}
+,CP_oxic,Organic C/P ratio under oxic conditions,250,mol C mol P^{−1}
+,k_anox,Sharpness of the logistic anoxia response,12,dimensionless
+,k_u,Nutrient-utilization coefficient,0.5,dimensionless
+D. Fixed uranium-cycle and isotope settings,,,,
+,k_uriv,Reference riverine U input,4.79 × 10^{7},mol U yr^{−1}
+,k_uanox,Reference U removal in anoxic sediments,6.2 × 10^{6},mol U yr^{−1}
+,k_uother,Reference U removal in other sinks,3.6 × 10^{7},mol U yr^{−1}
+,k_uhydr,Reference hydrothermal U removal used in the isotope balance,5.7 × 10^{6},mol U yr^{−1}
+,f_anox,Reference anoxic fraction normalizing anoxic U burial; distinct from dynamic f_anox,0.003,fraction
+,dU_riv,Riverine uranium isotope composition,−0.29,‰
+,DU_anox,Anoxic-sink isotope offset,0.6,‰
+,DU_other,Other-sink isotope offset,0.0156,‰
+,DU_hydr,Hydrothermal-sink isotope offset,0.2,‰
+E. Climate response and initial reservoirs,,,,
+,k_A,Coefficient multiplying ln(A_atm) in the temperature response,4,K
+,k_sl,Coefficient of the secular term t/(10^6 × 570) in the temperature response,7.4,K
+,A_sa0,Initial atmosphere–ocean carbon inventory,3.2 × 10^{18},mol C
+,P_sw0,Initial oceanic phosphorus inventory,3.1 × 10^{15},mol P
+,U_sw0,Initial oceanic uranium inventory,1.85 × 10^{13},mol U
+,dA_sw0,Initial carbon isotope composition: dA_in − F_org × DA_org/F_in,2.090909… (derived),‰
+,dU_sw0,Initial U isotope composition: dU_riv − (k_uanox × DU_anox + k_uother × DU_other + k_uhydr × DU_hydr)/k_uriv,-0.40318580 (derived),‰
+,startstate(1:5),State-vector order,A_sa0; P_sw0; U_sw0; dA_sw0; dU_sw0,units as above
+,A_atm exponent,Exponent relating carbon inventory to relative atmospheric carbon,2; A_atm=(A_sa/A_sa0)^2,dimensionless
+,Weathering exponent,Coefficient in f_T=exp(0.09 × DT),0.09,K^{−1}
+,Secular timescale,Divisor in the secular temperature term,570,Myr
+F. Active carbon-input pulses,,,,
+,meth.total,Nominal total before common k_A_forc scaling,3000 GtC = 3000/12 × 10^{15} mol C,GtC; mol C
+,meth.rate_base,Background input rate,0,mol C yr^{−1}
+,meth.frac,Fraction used by InitRel to set the pulse shape,0.1,dimensionless
+,meth.t_start,Start relative to CIE onset,-10,kyr
+,meth.t_end,End relative to CIE onset,70,kyr
+,meth.tfrac,Time after pulse start used with frac,5,kyr
+,meth.A; .B,Derived pulse coefficients for A × Δt^4 × exp(−B × Δt),"InitRel(total, frac, tfrac); A=total × B^5/24",mol C yr^{−5}; yr^{−1}
+,meth.MHM,Pulse coefficient vector,"[t_start, t_end, A, B]",mixed; as above
+,mett.total,Nominal total before common k_A_forc scaling,6000 GtC = 6000/12 × 10^{15} mol C,GtC; mol C
+,mett.rate_base,Background input rate,0,mol C yr^{−1}
+,mett.frac,Fraction used by InitRel to set the pulse shape,0.1,dimensionless
+,mett.t_start,Start relative to CIE onset,0,kyr
+,mett.t_end,End relative to CIE onset,120,kyr
+,mett.tfrac,Time after pulse start used with frac,20,kyr
+,mett.A; .B,Derived pulse coefficients for A × Δt^4 × exp(−B × Δt),"InitRel(total, frac, tfrac); A=total × B^5/24",mol C yr^{−5}; yr^{−1}
+,mett.MHM,Pulse coefficient vector,"[t_start, t_end, A, B]",mixed; as above
+,Pulse exponent,Power of time since pulse start in the input function,4,dimensionless
+,A_forc,Active carbon-input rate,k_A_forc × (first unscaled pulse + second unscaled pulse),mol C yr^{−1}
+,C conversion,Conversion from mol C to GtC,12/10^{15},GtC mol C^{−1}
+"G. Integration, ensemble, and display settings",,,,
+,time_onset,Absolute model time of CIE onset,50000,yr
+,whenstart; whenend,Absolute integration interval,0; 500000,yr
+,time_kyr,Time relative to CIE onset,(time − time_onset)/1000; range −50 to 450,kyr
+,ODE solver,Numerical integration,ode15s,algorithm
+,MaxStep,Maximum solver step,300,yr
+,RelTol; AbsTol,Solver tolerance specification,Not explicitly overridden; MATLAB defaults,solver settings
+,InitRel tolerances,Stopping tolerances in the two coefficient-search stages,0.1; 0.01 on |24 × frac − polynomial|,dimensionless
+,InitRel increments,Coefficient-search increments in the two stages,10^{−6}; 10^{−7},yr^{−1}
+,Retained members,Number of saved and plotted C–P–U simulations,2000,members
+,Historical RNG state,Seed and parallel random streams for the saved ensemble,Not recorded,not applicable
+,Common time grid,Interpolation of each retained member,Linear interpolation onto first member’s 1668 time points; no extrapolation,algorithm
+,output_length,Length of a solver’s output time vector,Derived separately for each run,time points
+,Figure time window,Displayed age interval relative to CIE onset,−50 to 324,kyr
+,Black curves,Central curve at each time,Pointwise median over all 2000 members,statistic
+,Brown bands,Nested pointwise percentile intervals,0–100; 1–99; 2.5–97.5; 5–95; 10–90; 16–84; 25–75; 35–65; 45–55,percentiles
+,Total-input summary,Integrated carbon across members,7881 ± 990; median ± 2 sample SD (rounded),GtC
+,Inverse-model age shift,Time conversion for the blue reference series,source time/1000 − 52.77,kyr
+,CIE onset band,Pink interval shown in the figure,−4 to 5,kyr
+H. Legacy assignments excluded from the active forcing or flux formulas,,,,
+,k_lip,Assigned baseline LIP carbon input; unused in the active equations,0,mol C yr^{−1}
+,dA_lip,Assigned legacy LIP isotope composition; unused,−5,‰
+,k_mopb,Assigned reference organic-P burial; active mopb is calculated from k_mocb and C/P ratios,1.8 × 10^{10},mol P yr^{−1}
+,lip.total,Inactive legacy pulse total as assigned in the code,k_A × 1000/2 = 2000,legacy units; inactive
+,lip.rate_base,Inactive legacy background rate,0,legacy rate; inactive
+,lip.frac,Inactive legacy pulse fraction,0.5,dimensionless
+,lip.t_start; .t_end,Inactive legacy pulse limits relative to CIE onset,−40; 0,kyr
+,lip.tfrac,Inactive legacy pulse shape timescale,10,kyr
+,lip.A; .B,Inactive legacy pulse coefficients,"InitRel(lip.total, lip.frac, lip.tfrac)",legacy; inactive
+,lip.MHM,"Inactive legacy pulse vector, retained exactly as coded","[lip.t_start, lip.t_end, lip.A, mett.B]",mixed; inactive

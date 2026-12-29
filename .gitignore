@@ -1,0 +1,8 @@
+# Generated figures and new simulations are separate from archived inputs.
+Output/*
+!Output/.gitkeep
+*.asv
+*.m~
+__pycache__/
+.DS_Store
+Thumbs.db

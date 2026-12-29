@@ -1,0 +1,4 @@
+parameter,unit,lower,upper,parent_mean,parent_sd,distribution,within_member_behavior
+k_A_forc,dimensionless,0.75,1,0.875,0.0625,truncated_normal_at_parent_mu_plus_minus_2sd,constant_shared_by_both_active_pulses
+dA_forc,permil,-60,-11,-35.5,12.25,truncated_normal_at_parent_mu_plus_minus_2sd,constant_shared_by_both_active_pulses
+O,PAL,0.95,1.05,1,0.025,truncated_normal_at_parent_mu_plus_minus_2sd,constant

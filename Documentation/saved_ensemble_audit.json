@@ -1,0 +1,55 @@
+{
+  "ensemble_shape": [
+    1668,
+    2000
+  ],
+  "time_range_kyr": [
+    -50.0,
+    450.0
+  ],
+  "integrated_carbon_GtC": {
+    "n": 2000,
+    "min": 6745.093868210997,
+    "max": 8986.181847318117,
+    "mean": 7878.407730991333,
+    "median": 7880.8283871836975,
+    "two_sd": 990.3395803351689
+  },
+  "stored_representative_carbon_GtC": 7880.894663812077,
+  "k_A_forc_reconstructed": {
+    "n": 2000,
+    "min": 0.7500340057376332,
+    "max": 0.99923620025446,
+    "mean": 0.876055074216044,
+    "median": 0.8763242438519224,
+    "two_sd": 0.11012276137178847
+  },
+  "O_PAL": {
+    "n": 2000,
+    "min": 0.9502514700683601,
+    "max": 1.0498756110113685,
+    "mean": 0.9999112610894642,
+    "median": 0.9997561104455699,
+    "two_sd": 0.04416010464270012
+  },
+  "dA_forc_permil": {
+    "n": 2000,
+    "min": -59.92252039180847,
+    "max": -11.012242294433804,
+    "mean": -35.38524481332823,
+    "median": -35.38627407391395,
+    "two_sd": 21.398758781589976
+  },
+  "historical_seed": null,
+  "historical_attempted_run_count": null,
+  "manuscript_reference": {
+    "caption_runs": 1000,
+    "carbon_GtC": 7890,
+    "carbon_two_sd_GtC": 997
+  },
+  "input_rows": {
+    "tingri_carbon": 80,
+    "site690_carbon": 1926,
+    "inverse_reference": 378
+  }
+}

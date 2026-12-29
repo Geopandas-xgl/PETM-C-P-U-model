@@ -1,0 +1,85 @@
+parameter,value_or_expression,unit,treatment,note,source
+k_locb,4.5e12,mol C yr^-1,fixed,,Code/CPU_initial.m:15
+k_mocb,4.5e12,mol C yr^-1,fixed,,Code/CPU_initial.m:16
+k_ocdeg,8e12,mol C yr^-1,fixed,,Code/CPU_initial.m:17
+k_silw,8e12,mol C yr^-1,fixed,,Code/CPU_initial.m:18
+k_oxidw,9e12,mol C yr^-1,fixed,,Code/CPU_initial.m:19
+k_lip,0,mol C yr^-1,fixed,Assigned but not referenced in CPU_equations.,Code/CPU_initial.m:20
+k_carbw,16e12,mol C yr^-1,fixed,,Code/CPU_initial.m:21
+F_in,(pars.k_ocdeg+pars.k_oxidw+pars.k_carbw),mol C yr^-1,derived,,Code/CPU_initial.m:22
+F_org,pars.k_mocb+pars.k_locb,mol C yr^-1,derived,,Code/CPU_initial.m:23
+dA_in,-5,permil,fixed,,Code/CPU_initial.m:25
+dA_lip,-5,permil,fixed,Assigned but not referenced in CPU_equations.,Code/CPU_initial.m:26
+DA_org,-26,permil,fixed,,Code/CPU_initial.m:27
+k_phosw,7.2e10,mol P yr^-1,fixed,,Code/CPU_initial.m:30
+k_mopb,1.8e10,mol P yr^-1,fixed,Assigned but not referenced in CPU_equations; mopb uses k_mocb and C/P ratios.,Code/CPU_initial.m:31
+k_fepb,1.8e10,mol P yr^-1,fixed,,Code/CPU_initial.m:32
+k_capb,3.6e10,mol P yr^-1,fixed,,Code/CPU_initial.m:33
+CP_anox,1000,mol C / mol P,fixed,,Code/CPU_initial.m:34
+CP_oxic,250,mol C / mol P,fixed,,Code/CPU_initial.m:35
+k_uriv,4.79e7,mol U yr^-1,fixed,,Code/CPU_initial.m:39
+k_uanox,6.2e6,mol U yr^-1,fixed,,Code/CPU_initial.m:41
+k_uother,3.6e7,mol U yr^-1,fixed,,Code/CPU_initial.m:43
+k_uhydr,5.7e6,mol U yr^-1,fixed,,Code/CPU_initial.m:44
+f_anox,0.003,dimensionless,fixed,U-sink normalization constant; distinct from dynamic f_anox.,Code/CPU_initial.m:46
+k_anox,12,dimensionless,fixed,,Code/CPU_initial.m:47
+k_u,0.5,dimensionless,fixed,,Code/CPU_initial.m:48
+dU_riv,-0.29,permil,fixed,,Code/CPU_initial.m:51
+DU_hydr,0.2,permil,fixed,,Code/CPU_initial.m:52
+DU_anox,0.6,permil,fixed,,Code/CPU_initial.m:54
+DU_other,0.0156,permil,fixed,,Code/CPU_initial.m:56
+k_A,4,K per ln(relative pCO2),fixed,Uses natural logarithm in DT; not a temperature change per CO2 doubling.,Code/CPU_initial.m:59
+k_sl,7.4,K (as used in DT equation),fixed,"DT subtracts k_sl*(t/1e6/570), using absolute model time.",Code/CPU_initial.m:60
+time_onset,50*1000,yr,fixed,,Code/CPU_initial.m:62
+meth.total,3000/12*1e15,mol C,fixed,,Code/CPU_initial.m:65
+meth.rate_base,0,mol C yr^-1,fixed,,Code/CPU_initial.m:66
+meth.frac,0.1,dimensionless,fixed,,Code/CPU_initial.m:67
+meth.t_start,-10*1e3 + pars.time_onset,yr absolute model time,derived,,Code/CPU_initial.m:68
+meth.t_end,70*1e3 + pars.time_onset,yr absolute model time,derived,,Code/CPU_initial.m:69
+meth.tfrac,5*1e3,yr after pulse start,fixed,,Code/CPU_initial.m:70
+meth.MHM,[pars.meth.t_start pars.meth.t_end pars.meth.A pars.meth.B],mixed: start yr; end yr; A mol C yr^-5; B yr^-1,derived,,Code/CPU_initial.m:72
+mett.total,6000/12.*1e15,mol C,fixed,,Code/CPU_initial.m:74
+mett.rate_base,0,mol C yr^-1,fixed,,Code/CPU_initial.m:75
+mett.frac,0.1,dimensionless,fixed,,Code/CPU_initial.m:76
+mett.t_start,pars.time_onset,yr absolute model time,derived,,Code/CPU_initial.m:77
+mett.t_end,120*1e3 + pars.time_onset,yr absolute model time,derived,,Code/CPU_initial.m:78
+mett.tfrac,20*1e3,yr after pulse start,fixed,,Code/CPU_initial.m:79
+mett.MHM,[pars.mett.t_start pars.mett.t_end pars.mett.A pars.mett.B],mixed: start yr; end yr; A mol C yr^-5; B yr^-1,derived,,Code/CPU_initial.m:81
+lip.total,pars.k_A*1000/2,legacy value; physical units not reconciled (inactive forcing branch),derived,Legacy branch calculated but excluded from A_forc; not an active carbon input.,Code/CPU_initial.m:83
+lip.rate_base,0,mol C yr^-1,fixed,Legacy branch calculated but excluded from A_forc; not an active carbon input.,Code/CPU_initial.m:84
+lip.frac,0.5,dimensionless,fixed,Legacy branch calculated but excluded from A_forc; not an active carbon input.,Code/CPU_initial.m:85
+lip.t_start,-40*1e3 + pars.time_onset,yr absolute model time,derived,Legacy branch calculated but excluded from A_forc; not an active carbon input.,Code/CPU_initial.m:86
+lip.t_end,0*1e3 + pars.time_onset,yr absolute model time,derived,Legacy branch calculated but excluded from A_forc; not an active carbon input.,Code/CPU_initial.m:87
+lip.tfrac,10*1e3,yr after pulse start,fixed,Legacy branch calculated but excluded from A_forc; not an active carbon input.,Code/CPU_initial.m:88
+lip.MHM,[pars.lip.t_start pars.lip.t_end pars.lip.A pars.mett.B],mixed: start yr; end yr; A mol C yr^-5; B yr^-1,derived,Legacy branch calculated but excluded from A_forc; not an active carbon input.,Code/CPU_initial.m:90
+k_A_forc,"rand_normal_2sd(0.75,1)",dimensionless,truncated normal at mu +/- 2 sigma,Common multiplicative factor applied to both active carbon pulses.,Code/CPU_initial.m:92
+dA_forc,"rand_normal_2sd(-60,-11)",permil,truncated normal at mu +/- 2 sigma,"One sampled value per member, applied to both active carbon pulses.",Code/CPU_initial.m:93
+O,"rand_normal_2sd(0.95,1.05)",PAL,truncated normal at mu +/- 2 sigma,,Code/CPU_initial.m:94
+W,1,dimensionless,fixed,,Code/CPU_initial.m:96
+E,1,dimensionless,fixed,,Code/CPU_initial.m:97
+D,1,dimensionless,fixed,,Code/CPU_initial.m:100
+whenstart,0,yr,fixed,,Code/CPU_initial.m:104
+whenend,5e5,yr,fixed,,Code/CPU_initial.m:105
+A_sa0,3.2e18,mol C,fixed,,Code/CPU_initial.m:110
+P_sw0,3.1e15,mol P,fixed,,Code/CPU_initial.m:111
+U_sw0,1.85e13,mol U,fixed,,Code/CPU_initial.m:112
+dA_sw0,pars.dA_in - pars.F_org*pars.DA_org/pars.F_in,permil,derived,,Code/CPU_initial.m:113
+dU_sw0,pars.dU_riv - (pars.k_uanox*pars.DU_anox +pars.k_uother*pars.DU_other + pars.k_uhydr*pars.DU_hydr)/pars.k_uriv,permil,derived,,Code/CPU_initial.m:114
+startstate(1),pars.A_sa0,mol C,derived,,Code/CPU_initial.m:117
+startstate(2),pars.P_sw0,mol P,derived,,Code/CPU_initial.m:118
+startstate(3),pars.U_sw0,mol U,derived,,Code/CPU_initial.m:119
+startstate(4),pars.dA_sw0,permil,derived,,Code/CPU_initial.m:120
+startstate(5),pars.dU_sw0,permil,derived,,Code/CPU_initial.m:121
+output_length,length(rawoutput.T) ,time points,derived,"Derived output length, not an input parameter.",Code/CPU_initial.m:126
+meth.A; meth.B,"InitRel(meth.total,meth.frac,meth.tfrac)",mol C yr^-5; yr^-1,fixed or derived,Derived pulse coefficients.,Code/CPU_equations.m; Code/InitRel.m; run_ensemble.m
+mett.A; mett.B,"InitRel(mett.total,mett.frac,mett.tfrac)",mol C yr^-5; yr^-1,fixed or derived,Derived pulse coefficients.,Code/CPU_equations.m; Code/InitRel.m; run_ensemble.m
+lip.A; lip.B,"InitRel(lip.total,lip.frac,lip.tfrac)",legacy inactive branch,fixed or derived,lip.MHM uses mett.B in original code; retained.,Code/CPU_equations.m; Code/InitRel.m; run_ensemble.m
+temperature_weathering_exponent,0.09,K^-1,fixed or derived,f_T=exp(0.09*DT).,Code/CPU_equations.m; Code/InitRel.m; run_ensemble.m
+carbon_to_atmosphere_exponent,2,dimensionless,fixed or derived,A_atm=(A_sa/A_sa0)^2.,Code/CPU_equations.m; Code/InitRel.m; run_ensemble.m
+solar_time_divisor,570,Myr,fixed or derived,DT secular term uses t/1e6/570.,Code/CPU_equations.m; Code/InitRel.m; run_ensemble.m
+carbon_molar_mass,12,g mol^-1,fixed or derived,mol C to GtC conversion is 12/1e15.,Code/CPU_equations.m; Code/InitRel.m; run_ensemble.m
+InitRel_shape_exponent,4,dimensionless,fixed or derived,Pulse proportional to dt^4*exp(-B*dt).,Code/CPU_equations.m; Code/InitRel.m; run_ensemble.m
+solver,ode15s,MATLAB solver,fixed or derived,MaxStep=300 yr; RelTol/AbsTol not overridden in original.,Code/CPU_equations.m; Code/InitRel.m; run_ensemble.m
+solver_MaxStep,300,yr,fixed or derived,"Original odeset(""MaxStep"",0.3e3).",Code/CPU_equations.m; Code/InitRel.m; run_ensemble.m
+ensemble_retained_members,2000,members,fixed or derived,Verified in both saved MAT files; original attempted count not recorded.,Code/CPU_equations.m; Code/InitRel.m; run_ensemble.m
+interpolation,linear,method,fixed or derived,Each run mapped to first retained member time grid; no extrapolation.,Code/CPU_equations.m; Code/InitRel.m; run_ensemble.m

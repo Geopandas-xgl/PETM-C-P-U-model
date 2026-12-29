@@ -1,0 +1,5 @@
+# Optional independent verifier only; MATLAB entry points do not use Python.
+# Python >= 3.11 (hashlib.file_digest); NumPy >= 2.0 (trapezoid).
+numpy>=2.0
+scipy>=1.14
+pandas>=2.2
