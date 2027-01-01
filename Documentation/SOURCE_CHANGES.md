@@ -9,3 +9,7 @@ Scientific equations, pulse solver, truncated-normal sampler, ensemble band plot
 `run_ensemble.m` replaces the original top-level parallel script with a serial, explicitly seeded entry point. It preserves parameter sampling, positive nominal-carbon retention, interpolation to the first retained time grid, and legacy representative selection. It adds per-member parameter records, RNG and environment metadata, failure logs, and output overwrite protection. It does not overwrite the historical saved data, whose original seed is unavailable.
 
 The repository provides `check_dependencies.m` for environment checks, `validate_package.m` for archive checks, and `tools/verify_package.py` for an independent numerical audit.
+
+## Workflow maintenance
+
+The plotting check inspects the selected MAT file for Git LFS pointers and the expected variables. Passing an explicit file selects the custom export name. The Python audit writes its local report under `Output/`. In `CPU_initial.m`, direct field indexing replaces string evaluation when collecting solver outputs. The time selection, solver calls, equations, forcing and sampled ranges are unchanged.

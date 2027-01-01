@@ -1,6 +1,6 @@
-function report = check_dependencies(mode)
+function report = check_dependencies(mode, resultsFile)
 %CHECK_DEPENDENCIES Check files, MATLAB functions, and local helper resolution.
-% check_dependencies('plot') or check_dependencies('ensemble').
+% Use 'plot' with an optional resultsFile, or 'ensemble' for new simulations.
 if nargin < 1, mode = 'plot'; end
 assert(ismember(string(mode), ["plot","ensemble"]), 'CPU:Mode', 'Use plot or ensemble.');
 root = fileparts(mfilename('fullpath'));
@@ -20,7 +20,19 @@ if strcmp(mode, 'plot')
     % SVG export via exportgraphics is used by this package.
     assert(~isMATLABReleaseOlderThan('R2025a'), 'CPU:Version', ...
         'Plotting with SVG export requires MATLAB R2025a or later.');
-    files = {'Data/results/CPU_dU_results.mat', 'Data/input/tingri_carbon.csv', ...
+    if nargin < 2 || isempty(resultsFile)
+        resultsFile = fullfile(root,'Data','results','CPU_dU_results.mat');
+    end
+    assert(isfile(resultsFile), 'CPU:MissingResults', 'Missing ensemble file: %s', resultsFile);
+    info = dir(resultsFile);
+    if info.bytes < 1024 && startsWith(fileread(resultsFile),'version https://git-lfs.github.com/spec/')
+        error('CPU:LFSPointer', ['%s is a Git LFS pointer. Clone the repository with Git LFS ', ...
+            'and run git lfs pull, or supply a local ensemble MAT file.'], resultsFile);
+    end
+    vars = who('-file',resultsFile);
+    assert(all(ismember({'data_sens','data_median'},vars)), 'CPU:ResultsFormat', ...
+        'Expected data_sens and data_median in %s.', resultsFile);
+    files = {'Data/input/tingri_carbon.csv', ...
         'Data/input/site690_carbon.csv', 'Data/input/inverse_reference.csv'};
     functions = {'prctile','exportgraphics','readtable'};
 else

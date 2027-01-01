@@ -1,7 +1,7 @@
 """Independent local file and numerical audit. Requires numpy, scipy, pandas.
 
 Run from any working directory. Does not edit the saved input files or contact
-the network. Writes only Documentation/python_validation.json.
+the network. Writes only Output/python_validation.json.
 """
 from pathlib import Path
 import hashlib
@@ -54,6 +54,9 @@ def main():
     for line in (ROOT/'MANIFEST.sha256').read_text(encoding='utf-8').splitlines():
         digest, name = line.split('  ', 1)
         with (ROOT/name).open('rb') as handle:
+            if handle.read(42).startswith(b'version https://git-lfs.github.com/'):
+                raise ValueError(f'{name} is a Git LFS pointer. Run git lfs pull in the clone.')
+            handle.seek(0)
             actual = hashlib.file_digest(handle, 'sha256').hexdigest()
         assert actual == digest, f'Checksum mismatch: {name}'
         manifest_count += 1
@@ -126,9 +129,12 @@ def main():
               'max_flux_formula_error_GtC_per_yr':{'first_pulse':float(first_err),'second_pulse':float(second_err)},
               'raw_interpolation_checked_members':[1,1000,2000],
               'notes':'Numerical/data audit only. MATLAB execution status is recorded separately.'}
-    (ROOT/'Documentation/python_validation.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    (ROOT/'Output').mkdir(exist_ok=True)
+    (ROOT/'Output/python_validation.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,indent=2))
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        sys.exit('Run without Python optimization so the audit assertions are active.')
     main()

@@ -120,18 +120,16 @@ pars.startstate(3) = pars.U_sw0;
 pars.startstate(4) = pars.dA_sw0;
 pars.startstate(5) = pars.dU_sw0;
 %% 
-[rawoutput.T, rawotput.Y] = ode15s(@CPU_equations, [pars.whenstart pars.whenend], pars.startstate,options);
-%% 
-%%%% size of output 
-pars.output_length = length(rawoutput.T) ;
-    
-[sharedvals,trecords] = intersect(workingstate.time,rawoutput.T,'stable') ;
+[outputTimes, ~] = ode15s(@CPU_equations, [pars.whenstart pars.whenend], pars.startstate, options);
+pars.output_length = length(outputTimes);
 
-%%%%%% assemble output state vectors
-field_names = fieldnames(workingstate) ;
-
-for numfields = 1:length(field_names)
-    eval([' state.' char( field_names(numfields) ) ' = workingstate.' char( field_names(numfields) ) '(trecords) ; '])
+% Match the original stable selection of recorded states at solver output times.
+[~, trecords] = intersect(workingstate.time, outputTimes, 'stable');
+state = struct();
+fields = fieldnames(workingstate);
+for j = 1:numel(fields)
+    key = fields{j};
+    state.(key) = workingstate.(key)(trecords);
 end
 
 state.time_kyr = (state.time -pars.time_onset)/1000;

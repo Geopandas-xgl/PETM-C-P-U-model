@@ -1,17 +1,23 @@
 function fig = reproduce_fig_s8(resultsFile, outputDir)
-%REPRODUCE_FIG_S8 Plot the saved current ensemble; does not rerun the ODEs.
-% Author adopted the saved 2000-member ensemble on 29 December 2026.
+%REPRODUCE_FIG_S8 Plot the archived ensemble or a supplied common-grid MAT file.
+% Pass a resultsFile and outputDir to export Fig_S8_custom in a separate folder.
 root = fileparts(mfilename('fullpath'));
 oldPath = path;
 cleanup = onCleanup(@() path(oldPath));
 addpath(fullfile(root, 'Code'));
-if nargin < 1 || isempty(resultsFile)
+isArchived = nargin < 1 || isempty(resultsFile);
+if isArchived
     resultsFile = fullfile(root, 'Data', 'results', 'CPU_dU_results.mat');
 end
 if nargin < 2 || isempty(outputDir), outputDir = fullfile(root, 'Output'); end
-check_dependencies('plot');
+check_dependencies('plot',resultsFile);
 if ~isfolder(outputDir), mkdir(outputDir); end
-fig = CPU_plot(root, resultsFile, fullfile(outputDir, 'Fig_S8_final_2000'));
+if isArchived
+    stem = 'Fig_S8_final_2000';
+else
+    stem = 'Fig_S8_custom';
+end
+fig = CPU_plot(root, resultsFile, fullfile(outputDir, stem));
 % Export at the reference size before displaying the figure interactively.
 if usejava('desktop') && strcmp(get(groot,'DefaultFigureVisible'),'on')
     fig.Visible = 'on';

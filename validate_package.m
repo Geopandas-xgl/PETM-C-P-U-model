@@ -30,5 +30,5 @@ assert(max(abs(parameters.O_PAL' - s.data_sens.O(1,:))) < 1e-12, 'Saved O alignm
 assert(max(abs(parameters.dA_forc_permil' - s.data_sens.dA_forc(1,:))) < 1e-12, 'Saved isotope alignment.');
 assert(max(abs(parameters.integrated_carbon_GtC' - carbon)) < 1e-7, 'Saved carbon integral alignment.');
 disp(report);
-fprintf('Package data validation passed. This does not resolve the manuscript version discrepancy.\n');
+fprintf('Packaged ensemble and input checks passed. See Documentation/VERSION_RECONCILIATION.md for the reference version.\n');
 end
