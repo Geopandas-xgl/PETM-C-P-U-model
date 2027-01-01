@@ -1,5 +1,7 @@
 # PETM C–P–U Model
 
+[← PETM-Seafloor-Deoxygenation](https://github.com/Geopandas-xgl/PETM-Seafloor-Deoxygenation) · Guide to all five repositories
+
 This MATLAB box model simulates coupled carbon, phosphorus, and uranium cycling during the Paleocene–Eocene Thermal Maximum (PETM). It adapts the framework introduced for Oceanic Anoxic Event 2 by Clarkson et al. (2018) and subsequently applied to the PETM by Clarkson et al. (2021). See the [model methods](Documentation/PARAMETERS_AND_METHODS.md) for the PETM configuration and implementation details. [Clarkson et al. (2018)](https://doi.org/10.1073/pnas.1715278115) · [Clarkson et al. (2021)](https://doi.org/10.1038/s41467-020-20486-5)
 
 ## View the results
