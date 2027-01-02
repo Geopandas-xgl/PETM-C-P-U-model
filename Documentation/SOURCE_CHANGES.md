@@ -1,6 +1,6 @@
 # Implementation and provenance
 
-Scientific equations, pulse solver, truncated-normal sampler, ensemble band plotting helper, and text helper were copied without modification. Unchanged copy hashes are recorded in `source_files.json`.
+Scientific equations, pulse solver, truncated-normal sampler, ensemble band plotting helper, and text helper were copied without modification. Unchanged copy hashes are recorded in `source_files.json`. The pulse solver [InitRel.m](../Code/InitRel.m) comes from the [DCESS methane model](https://doi.org/10.5281/zenodo.25296604). Its [original notice](../LICENSE.md#dcess-notice-for-initrelm) accompanies this copy.
 
 `CPU_initial.m` retains all parameter values, scientific expressions, solver settings, and original output extraction. Its workspace-wide `clear all` and persistent `warning off` commands were removed. Instead the global parameter and working-state structures are reset at entry so serial members do not share stale arrays; an optional second output returns the parameter structure. These are execution bookkeeping changes, not a recalibration.
 

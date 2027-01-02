@@ -72,3 +72,9 @@ Run `validate_package` in MATLAB to verify the archived common grid and both set
 ## Cite the model and archived results
 
 Cite the model framework and PETM application above when discussing the model lineage. For the archived simulations, cite [PETM C–P–U Model v1.0.0](https://github.com/Geopandas-xgl/PETM-C-P-U-model/tree/v1.0.0). For the revised figure, also cite the commit used to generate it. Additional scientific sources are listed in [References](Documentation/REFERENCES.md).
+
+## License
+
+Original PETM code uses [MIT](LICENSE.md). The DCESS [pulse solver](Code/InitRel.m) retains its [upstream notice](LICENSE.md#dcess-notice-for-initrelm).
+
+Original study data, simulations and documentation are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). External [comparison data](Documentation/DATA_PROVENANCE.md) retain their own terms, including the Site 690 age model adapted from [Westerhold et al.](https://doi.org/10.1594/PANGAEA.875608) (CC BY 3.0).
